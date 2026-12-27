@@ -1,0 +1,147 @@
+.site-footer {
+  padding: 96px 0;
+  background-color: var(--navy);
+}
+
+.footer-logo,
+.footer-text {
+  color: var(--cloud);
+}
+
+.footer-logo {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.footer-text {
+  max-width: 264px;
+  text-align: left;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 72px;
+  text-align: center;
+}
+
+.footer-social-title,
+.footer-subscribe-title {
+  margin-bottom: 16px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.footer-social-list .social-link:hover,
+.footer-social-list .social-link:focus {
+  background-color: var(--green);
+}
+
+.footer-subscribe {
+  width: 100%;
+}
+
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.subscribe-input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--white);
+  border-radius: 4px;
+  color: var(--white);
+  background-color: transparent;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
+  font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.04em;
+  transition: border-color var(--transition);
+}
+
+.subscribe-input::placeholder {
+  color: var(--white);
+}
+
+.subscribe-input:focus {
+  border-color: var(--green);
+  outline: none;
+}
+
+.subscribe-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 165px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--white);
+  background-color: var(--iris);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.subscribe-button:hover,
+.subscribe-button:focus {
+  background-color: var(--green);
+}
+
+.footer-status:not(:empty) {
+  margin-top: 12px;
+  color: var(--cloud);
+}
+
+@media (min-width: 768px) {
+  .footer-container {
+    max-width: 584px;
+    flex-flow: row wrap;
+    align-items: flex-start;
+    gap: 72px 24px;
+    text-align: left;
+  }
+
+  .footer-subscribe {
+    width: auto;
+  }
+
+  .subscribe-form {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .subscribe-input {
+    width: 264px;
+  }
+}
+
+@media (min-width: 1158px) {
+  .site-footer {
+    padding: 100px 0;
+  }
+
+  .footer-container {
+    max-width: 1158px;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .footer-brand {
+    margin-right: 120px;
+  }
+
+  .footer-subscribe {
+    margin-left: auto;
+  }
+}

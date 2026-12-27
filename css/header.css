@@ -1,0 +1,136 @@
+.site-header {
+  box-shadow:
+    inset 0 -1px var(--cornflower),
+    var(--card-shadow);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-logo {
+  padding: 16px 0;
+  line-height: 24px;
+}
+
+.header-nav,
+.contacts {
+  display: none;
+}
+
+.menu-toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: var(--navy);
+  background-color: transparent;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  color: var(--ocean);
+}
+
+@media (min-width: 768px) {
+  .header-container {
+    justify-content: flex-start;
+  }
+
+  .header-logo {
+    margin-right: 120px;
+    padding: 24px 0;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .header-nav,
+  .contacts {
+    display: block;
+  }
+
+  .header-menu,
+  .contacts-list {
+    display: flex;
+  }
+
+  .header-menu {
+    gap: 40px;
+  }
+
+  .nav-link,
+  .contacts-link {
+    display: block;
+    transition: color var(--transition);
+  }
+
+  .nav-link {
+    padding: 24px 0;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .contacts {
+    margin-left: auto;
+    font-style: normal;
+  }
+
+  .contacts-list {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contacts-link {
+    font-size: 12px;
+    line-height: 1.17;
+    letter-spacing: 0.04em;
+    color: var(--slate);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus,
+  .contacts-link:hover,
+  .contacts-link:focus {
+    color: var(--ocean);
+  }
+
+  .nav-link-current {
+    position: relative;
+    color: var(--ocean);
+  }
+
+  .nav-link-current::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--ocean);
+    content: "";
+  }
+}
+
+@media (min-width: 1158px) {
+  .header-logo {
+    margin-right: 76px;
+  }
+
+  .contacts-list {
+    flex-direction: row;
+    gap: 40px;
+  }
+
+  .contacts-link {
+    padding: 24px 0;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+}

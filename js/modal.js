@@ -1,0 +1,56 @@
+const orderButton = document.querySelector(".order-button");
+const backdrop = document.querySelector(".backdrop");
+const modal = document.querySelector(".modal");
+const closeButton = document.querySelector(".modal-close");
+const pageSections = document.querySelectorAll(
+  "body > header, body > main, body > footer",
+);
+
+function setModalOpen(isOpen) {
+  backdrop.classList.toggle("is-open", isOpen);
+  orderButton.setAttribute("aria-expanded", String(isOpen));
+  document.body.style.overflow = isOpen ? "hidden" : "";
+
+  pageSections.forEach((section) => (section.inert = isOpen));
+  const focusTarget = isOpen ? closeButton : orderButton;
+  focusTarget.focus();
+}
+
+orderButton.addEventListener("click", () => setModalOpen(true));
+closeButton.addEventListener("click", () => setModalOpen(false));
+
+backdrop.addEventListener("click", (event) => {
+  if (event.target === backdrop) setModalOpen(false);
+});
+
+modal.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    setModalOpen(false);
+    return;
+  }
+
+  trapDialogFocus(event, modal);
+});
+
+function trapDialogFocus(event, dialog) {
+  if (event.key !== "Tab") return;
+
+  const controls = dialog.querySelectorAll("button, input, textarea, a[href]");
+  const first = controls[0];
+  const last = controls[controls.length - 1];
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+document.querySelectorAll(".contact-form, .subscribe-form").forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    form.nextElementSibling.textContent = "Demo form. No data was sent.";
+  });
+});
