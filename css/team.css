@@ -64,5 +64,7 @@
 @media (min-width: 1158px) {
   .team-list {
     grid-template-columns: repeat(4, 264px);
+    justify-content: space-between;
+    column-gap: 0;
   }
 }

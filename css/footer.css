@@ -33,6 +33,10 @@
   color: var(--white);
 }
 
+.footer-social-list {
+  justify-content: center;
+}
+
 .footer-social-list .social-link:hover,
 .footer-social-list .social-link:focus {
   background-color: var(--green);
