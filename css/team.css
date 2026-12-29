@@ -62,9 +62,12 @@
 }
 
 @media (min-width: 1158px) {
+  .team > .container {
+    padding-inline: clamp(0px, calc((100% - 1128px) / 2), 15px);
+  }
+
   .team-list {
     grid-template-columns: repeat(4, 264px);
-    justify-content: space-between;
-    column-gap: 0;
+    justify-content: start;
   }
 }

@@ -116,6 +116,10 @@
     text-align: left;
   }
 
+  .footer-social-list {
+    justify-content: flex-start;
+  }
+
   .footer-subscribe {
     width: auto;
   }
