@@ -22,7 +22,7 @@
 .modal {
   position: relative;
   width: 100%;
-  max-width: 408px;
+  max-width: 288px;
   min-height: 582px;
   padding: 72px 16px 24px;
   border-radius: 4px;
@@ -205,6 +205,7 @@
 
 @media (min-width: 768px) {
   .modal {
+    max-width: 408px;
     padding-inline: 24px;
   }
 }
